@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Mia & Mahesa</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Optional: Add a font library like Google Fonts or FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Global Loader -->
+    <div id="globalLoader" class="global-loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Memuat...</div>
+    </div>
+
+    <div class="mobile-frame">
+        <!-- Cover Page Section -->
+        <div class="cover-page" id="coverPage">
+            <!-- Background Assets -->
+            <img src="assets/pohon kiri.webp" alt="Decorative Tree Left" class="tree-left">
+            <img src="assets/pohon kanan.webp" alt="Decorative Tree Right" class="tree-right">
+
+            <!-- Cover Flowers -->
+            <img src="assets/merah-art-numga-3.webp" class="cover-flower flower-left-top" alt="">
+            <img src="assets/merah-art-numga-3.webp" class="cover-flower flower-right-top" alt="">
+            <img src="assets/merah-art-numga-3.webp" class="cover-flower flower-right-middle" alt="">
+            <img src="assets/merah-art-numga-2.png" class="cover-flower flower-left-bottom" alt="">
+            <img src="assets/merah-art-numga-1.png" class="cover-flower flower-right-bottom" alt="">
+
+            <!-- Central Content -->
+            <div class="content-container">
+                <p class="overlay-subtitle">THE WEDDING OF</p>
+                <h1 class="overlay-title">Mia <br> & <br> Mahesa</h1>
+                <p class="overlay-date">03 . 04 . 2026</p>
+
+                <div class="guest-section">
+                    <div class="guest-label">Dear,</div>
+                    <div class="guest-name" id="guestNameDisplay">Nama Tamu</div>
+                </div>
+
+                <button class="open-invitation-btn" onclick="openInvitation()">
+                    <i class="fas fa-envelope-open-text"></i>
+                    Buka Undangan
+                </button>
+            </div>
+        </div>
+
+
+
+        <!-- Floating Action Buttons -->
+        <div class="fab-container">
+            <button class="fab-btn" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </button>
+            <button class="fab-btn" title="Music" onclick="toggleMusic()">
+                <i id="musicIcon" class="fas fa-music"></i>
+            </button>
+        </div>
+
+    <!-- Main Content (Hidden initially) -->
+    <div id="mainContent" class="main-content hidden">
+      <!-- Video Entrance -->
+      <div class="video-container" style="position: relative;">
+        <video id="entranceVideo" playsinline preload="metadata">
+          <source src="assets/video-enctrance.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        
+        <!-- Delayed Title Overlay -->
+        <div id="titleOverlay" class="title-overlay">
+            <!-- Background Trees -->
+            <img loading="lazy" src="assets/pohon kiri.webp" alt="Decorative Tree Left" class="tree-left">
+            <img loading="lazy" src="assets/pohon kanan.webp" alt="Decorative Tree Right" class="tree-right">
+
+            <!-- Flower Decorations (appear with overlay) -->
+            <!-- Top-left: branch (numga-3, natural orientation) -->
+            <img loading="lazy" src="assets/merah-art-numga-3.webp" class="overlay-flower flower-left-top" alt="">
+            <!-- Top-right: branch (numga-3, flipped horizontally) -->
+            <img loading="lazy" src="assets/merah-art-numga-3.webp" class="overlay-flower flower-right-top" alt="">
+            <!-- Right-middle: branch (numga-3, flipped) — at mid-right -->
+            <img loading="lazy" src="assets/merah-art-numga-3.webp" class="overlay-flower flower-right-middle" alt="">
+            <!-- Bottom-left: bouquet (numga-2, natural bottom-left orientation) -->
+            <img loading="lazy" src="assets/merah-art-numga-2.png" class="overlay-flower flower-left-bottom" alt="">
+            <!-- Bottom-right: bouquet (numga-1, natural bottom-right orientation) -->
+            <img loading="lazy" src="assets/merah-art-numga-1.png" class="overlay-flower flower-right-bottom" alt="">
+
+            <!-- Central Content Oval -->
+            <div class="content-container overlay-content">
+                <p class="overlay-subtitle">THE WEDDING OF</p>
+                <h1 class="overlay-title">Mia <br> & <br> Mahesa</h1>
+                <p class="overlay-date">03 . 04 . 2026</p>
+                <div class="scroll-indicator">
+                    <div class="mouse-icon"></div>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      <!-- Quote Section -->
+      <section class="quote-section">
+        <img loading="lazy" src="assets/pohon kiri.webp" alt="Decorative Tree Left" class="tree-left" style="left: -50px;">
+        <div class="couple-hero-image">
+           <img loading="lazy" src="assets/foto/AJI_0996.jpg" alt="Foto Pasangan" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+        </div>
+        <p class="quran-quote">
+          "Dan segala sesuatu di alam
+semesta Kami ciptakan secara
+berpasang-pasangan agar kamu
+mengingat (kebesaran Allah)"
+        </p>
+        <p class="quote-source">(Q.S. Adz-dzariyat: 49)</p>
+      </section>
+
+      <!-- Bride & Groom -->
+      <section class="profile-section">
+        <!-- Top Flowers for Profile Section -->
+        <img loading="lazy" src="assets/pohon kiri.webp" alt="Decorative Tree Left" class="tree-left">
+        <img loading="lazy" src="assets/pohon kanan.webp" alt="Decorative Tree Right" class="tree-right">
+
+        <div class="profile-inner-container">
+          <p class="intro-text">
+            <h3>Assalamu'alaikum Wr. Wb.</h3><br>
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+          </p>
+          
+          <div class="profile-card">
+            <div class="profile-img-rect"><img loading="lazy" src="assets/foto/mahesa.jpg" alt="Foto Mahesa" style="width:100%;height:100%;object-fit:cover;border-radius:inherit; transform: scale(1.6); object-position: center 20%;"></div>
+            <h3 class="profile-name">Mahesa Anugrah Mulyo, S.Kom.</h3>
+            <p class="parents-name">Putra Pertama dari Bapak Mahdum & Ibu Napsiyah</p>
+            <p class="parents-address">Desa Plantaran, Kec. Kaliwungu Selatan, Kab. Kendal</p>
+            <span class="ig-handle">@mahesa.am</span>
+          </div>
+          <div class="separator-amp">&</div>
+          <div class="profile-card"> 
+            <div class="profile-img-rect"><img loading="lazy" src="assets/foto/mia.jpg" alt="Foto Mia" style="width:100%;height:100%;object-fit:cover;border-radius:inherit; transform: scale(1.6); object-position: center 20%;"></div>
+            <h3 class="profile-name">Nurul Islamiyah, S.S.</h3>
+            <p class="parents-name">Putri Ketiga dari Bapak Salimin & Ibu Muzainah</p>
+            <p class="parents-address">Kel. Penggaron Lor, Kec. Genuk, Kota Semarang</p>
+            <span class="ig-handle">@mianurul.is</span>
+          </div>
+        </div>
+
+        <!-- Bottom Flowers for Profile Section -->
+        <img loading="lazy" src="assets/merah-art-numga-2.png" class="profile-flower profile-left-bottom" alt="">
+        <img loading="lazy" src="assets/merah-art-numga-1.png" class="profile-flower profile-right-bottom" alt="">
+      </section>
+
+      <!-- Combined Green Section (Date + Events) -->
+      <section class="green-section">
+        
+        <!-- Counting the Days -->
+        <div class="countdown-wrapper" style="margin-bottom: 20px;
+">
+          <h2 class="countdown-title">Counting the Days</h2>
+          
+          <div class="countdown-container">
+            <div class="countdown-item"><span id="days">00</span><small>Hari</small></div>
+            <div class="countdown-item"><span id="hours">00</span><small>Jam</small></div>
+            <div class="countdown-item"><span id="minutes">00</span><small>Menit</small></div>
+            <div class="countdown-item"><span id="seconds">00</span><small>Detik</small></div>
+          </div>
+
+          <a href="#" class="save-date-btn" onclick="saveTheDate(event)"><i class="far fa-calendar-alt"></i> Save the Date</a>
+        </div>
+
+
+        <!-- Events Wrapper (Cards + Background Flowers) -->
+        <div class="events-wrapper">
+          
+          <p class="date-text" style="color: white; margin-top: 2rem;">Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami :</p>
+          <!-- Side Flowers for Events Section -->
+          <img loading="lazy" src="assets/merah-art-numga-2.png" class="events-flower events-left" alt="Left Flower">
+          <img loading="lazy" src="assets/merah-art-numga-1.png" class="events-flower events-right" alt="Right Flower">
+          
+          <div class="events-cards-container">
+            <!-- Akad Nikah Card -->
+            <div class="event-card">
+              <h2 class="event-title">Akad Nikah</h2> 
+              <div class="event-divider"></div>
+              <div class="event-date-block">
+                <span class="event-month-year">Jumat, 03 April 2026</span>
+              </div>
+              <div class="event-details-block">
+                <p>Pukul : 09.00 WIB - Selesai</p>
+                <br>
+                <p>Tempat : <strong>Kediaman Mempelai Wanita</strong></p>
+                <p>Gang Gedung NU RT.07 RW.01,</p>
+                <p>Penggaron Lor, Genuk, Semarang</p>
+              </div>
+              <a href="https://maps.app.goo.gl/JFV1DeRPbm77dc5H7" target="_blank" class="location-btn"><i class="fas fa-map-marker-alt"></i> Lokasi Acara</a>
+            </div>
+            <img loading="lazy" src="assets/pohon kiri.webp" alt="Decorative Tree Left" class="tree-left" style="left: -80px;">
+            <img loading="lazy" src="assets/pohon kanan.webp" alt="Decorative Tree Right" class="tree-right" style="right: -80px;">
+            <!-- Resepsi Card -->
+            <div class="event-card">
+              <h2 class="event-title">Resepsi</h2>
+              <div class="event-divider"></div>
+              <div class="event-date-block">
+                <span class="event-month-year">Jumat, 03 April 2026</span>
+              </div>
+              <div class="event-details-block">
+                <p>Sesi 1 : Pukul 13.00 - 15.00 WIB</p>
+                <p>Sesi 2 : Pukul 18.00 - 21.00 WIB</p>
+                <br>
+                <p>Tempat : <strong>Kediaman Mempelai Wanita</strong></p>
+                <p>Gang Gedung NU RT.07 RW.01,</p>
+                <p>Penggaron Lor, Genuk, Semarang</p>
+              </div>
+              <a href="https://maps.app.goo.gl/JFV1DeRPbm77dc5H7" target="_blank" class="location-btn"><i class="fas fa-map-marker-alt"></i> Lokasi Acara</a>
+            </div>
+          </div>
+
+          <!-- Embedded Google Maps -->
+          <div class="map-container">
+            <h2 class="map-title">Lokasi Acara</h2>
+            <iframe
+              src="https://maps.google.com/maps?q=-6.97828,110.500407&hl=id&z=17&output=embed"
+              width="100%"
+              height="240"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Gallery Section -->
+      <section class="gallery-section" id="gallery">
+        <div class="gallery-header">
+          <h2 class="gallery-title">Our Gallery</h2>
+          <p class="gallery-subtitle">A collection of moments we never want to forget.</p>
+        </div>
+
+        <div class="gallery-masonry">
+          <!-- Left Column -->
+          <div class="gallery-col">
+            <div class="gallery-item item-tall"><img loading="lazy" src="assets/images/AJI_0919.jpg" alt="Gallery 1" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+            <div class="gallery-item item-short"><img loading="lazy" src="assets/images/DCP04276.JPG" alt="Gallery" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+            <div class="gallery-item item-tall"><img loading="lazy" src="assets/images/IMG_6283  copy.JPG" alt="Gallery" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+            <div class="gallery-item item-short"><img loading="lazy" src="assets/images/AJI_1006.jpg" alt="Gallery 3" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+            <div class="gallery-item item-tall"><img loading="lazy" src="assets/images/AJI_0943.jpg" alt="Gallery" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+          </div>
+          <!-- Right Column -->
+          <div class="gallery-col">
+            <div class="gallery-item item-square"><img loading="lazy" src="assets/images/IMG_6463 copy.JPG" alt="Gallery" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+            <div class="gallery-item item-tall"><img loading="lazy" src="assets/images/image.jpeg" alt="Gallery 5" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;object-position: 38% center;border-radius:inherit;cursor:pointer;"></div>
+            <div class="gallery-item item-tall"><img loading="lazy" src="assets/images/IMG_6474 copy.JPG" alt="Gallery" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+            <div class="gallery-item item-tall"><img loading="lazy" src="assets/images/DCP04459.JPG" alt="Gallery 5" class="gallery-image" onclick="openFullscreen(this.src)" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:pointer;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Story Section -->
+      <section class="story-section" id="story">
+        
+        <div class="story-header">
+          <h2 class="story-title">Our Story</h2>
+          <p class="story-subtitle">A tale of love bound by time.</p>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-track">
+            <div class="timeline-track-fill"></div>
+          </div>
+
+          <!-- Event 1: First Met -->
+          <div class="timeline-item">
+            <div class="timeline-dot dot-tan"></div>
+            <div class="timeline-content card-tan">
+              <span class="timeline-month">Juli 2024</span>
+              <h3 class="timeline-heading">First Met</h3>
+              <p class="timeline-text">Cerita kami bermula dari sebuah perkenalan sederhana di dunia maya. Namun sejak percakapan pertama, ada rasa yang sulit dijelaskan, seolah dua manusia yang begitu serupa akhirnya saling menemukan. Kami berbagi kegemaran yang sama terhadap film, teknologi, pop culture, dan rasa ingin tau tentang cara dunia bekerja. Setiap obrolan terasa seperti bercermin pada versi diri kami sendiri. Semuanya mengalir begitu alami hingga tanpa disadari tumbuh keyakinan bahwa ini bukan sekadar kebetulan, melainkan pertemuan dua jiwa dengan frekuensi yang sama. Hingga beberapa minggu kemudian, kami memutuskan untuk bertemu untuk pertama kalinya, sebuah pertemuan hangat yang menjadi awal dari kisah yang kini membawa kami melangkah menuju babak baru dalam hidup kami.</p>
+            </div>
+          </div>
+
+          <!-- Event 2: Engagement -->
+          <div class="timeline-item">
+            <div class="timeline-dot dot-tan"></div>
+            <div class="timeline-content card-tan">
+              <span class="timeline-month">Februari 2025</span>
+              <h3 class="timeline-heading">Engagement</h3>
+              <p class="timeline-text">Momen pertunangan kami menjadi tanda bahwa perjalanan ini sudah menemukan arah yang pasti. Dengan hati yang mantap, kami berjanji untuk menjaga dan menemani satu sama lain. Kini, langkah menuju pernikahan terasa semakin berarti.</p>
+            </div>
+          </div>
+
+          <!-- Event 3: Wedding -->
+          <div class="timeline-item">
+            <div class="timeline-dot dot-tan"></div>
+            <div class="timeline-content card-tan">
+              <span class="timeline-month">April 2026</span>
+              <h3 class="timeline-heading">Wedding</h3>
+              <p class="timeline-text">Pernikahan ini adalah puncak dari cerita yang kami mulai sejak perkenalan sederhana. Dengan keluarga dan sahabat sebagai saksi, kami memulai hidup baru sebagai pasangan. Sebuah bab baru yang ingin kami tulis selamanya.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+
+      <!-- Wedding Gift Section -->
+      <section class="gift-section" id="gift">
+        <!-- Background Overlay -->
+        <div class="gift-bg-layer"></div>
+        <img loading="lazy" src="assets/pohon kiri.webp" alt="Decorative Tree Left" class="tree-left">
+        <img loading="lazy" src="assets/pohon kanan.webp" alt="Decorative Tree Right" class="tree-right">
+        
+
+        <div class="gift-container">
+          <h2 class="gift-title">WEDDING GIFT</h2>
+
+          <!-- Initial Message and Button -->
+          <div id="giftIntro">
+            <p class="gift-message">
+              Doa restu Anda merupakan karunia yang sangat berarti bagi kami, 
+              dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+            </p>
+            <button class="reveal-gift-btn" onclick="revealGifts()">
+              <i class="fas fa-arrow-right"></i> KLIK DISINI
+            </button>
+          </div>
+
+          <!-- The actual Gift Cards (Hidden initially) -->
+          <div id="giftCardsWrapper" class="hidden">
+            <!-- Gift Card 1: Kado -->
+            <div class="gift-card">
+              <div class="gift-card-header">
+                <i class="fas fa-gift gift-icon"></i>
+                <span class="gift-label">GIFT KADO</span>
+              </div>
+              <div class="gift-card-body">
+                <div class="gift-info">
+                  <p class="gift-info-title">Nama Penerima:</p>
+                  <p class="gift-info-desc">Mia & Mahesa</p>
+                  
+                  <p class="gift-info-title" style="margin-top: 10px;">Alamat Penerima:</p>
+                  <p class="gift-info-desc" id="copyAddress">Gang Gedung NU RT.07 RW.O1
+  <br>Penggaron Lor, Genuk, Semarang</p>
+                </div>
+                <div class="gift-action">
+                  <button class="copy-btn" onclick="copyText('copyAddress', this)"><i class="far fa-copy"></i> Salin Alamat</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gift Card 2: BCA Digital -->
+            <div class="gift-card">
+              <div class="gift-card-header">
+                <div class="gift-info">
+                  <p class="gift-info-title">Atas Nama</p>
+                  <p class="gift-info-desc">Nurul Islamiyah</p>
+                  
+                  <p class="gift-info-title" style="margin-top: 10px;">Nomor Rekening</p>
+                  <p class="gift-info-desc" id="copyRek1">4090660875</p>
+                </div>
+                <img loading="lazy" src="assets/icons/bca.svg" alt="BCA Logo" class="bank-logo">
+              </div>
+              <div class="gift-card-body">
+                <div class="gift-action" style="margin-left: auto;">
+                  <button class="copy-btn" onclick="copyText('copyRek1', this)"><i class="far fa-copy"></i> Salin Rekening</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gift Card 3: BCA Digital Duplicate -->
+            <div class="gift-card">
+              <div class="gift-card-header">
+                <div class="gift-info">
+                  <p class="gift-info-title">Atas Nama</p>
+                  <p class="gift-info-desc">Mahesa Anugrah Mulyo</p>
+                  
+                  <p class="gift-info-title" style="margin-top: 10px;">Nomor Rekening</p>
+                  <p class="gift-info-desc" id="copyRek2">4260514291</p>
+                </div>
+                <img loading="lazy" src="assets/icons/bca.svg" alt="BCA Logo" class="bank-logo">
+              </div>
+              <div class="gift-card-body">
+                <div class="gift-action" style="margin-left: auto;">
+                  <button class="copy-btn" onclick="copyText('copyRek2', this)"><i class="far fa-copy"></i> Salin Rekening</button>
+                </div>
+              </div>
+            </div>
+          </div> <!-- End of giftCardsWrapper -->
+        </div>
+      </section>
+
+      <!-- Best Wishes Section -->
+      <section class="wishes-section" id="wishes">
+        <div class="wishes-header">
+          <h2 class="wishes-title">Best Wishes</h2>
+          <p class="wishes-subtitle">Your heartfelt messages for us.</p>
+        </div>
+
+        <div class="wishes-container">
+          <!-- Wishes Form -->
+          <form class="wishes-form" id="wishesForm">
+            <input type="text" id="wishName" class="wishes-input" placeholder="Nama Anda" required>
+            <select id="wishAttendance" class="wishes-select" required>
+              <option value="" disabled selected>Konfirmasi Kehadiran</option>
+              <option value="Hadir">Akan Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+            <textarea id="wishMessage" class="wishes-textarea" rows="4" placeholder="Tulis Ucapan" required></textarea>
+            
+            <button type="submit" id="wishSubmitBtn" class="wishes-submit-btn">
+              <i class="fas fa-paper-plane"></i> Send
+            </button>
+          </form>
+
+          <hr class="wishes-divider">
+
+          <!-- Wishes List/Cards -->
+          <div class="wishes-list" id="wishesListContainer">
+            <!-- Loader while fetching -->
+            <p style="text-align: center; font-size: 0.9rem; margin-top: 10px; font-style: italic;">Memuat ucapan...</p>
+          </div>
+
+          <button class="wishes-see-all-btn" id="seeAllWishesBtn">See All Wishes</button>
+        </div>
+      </section>
+      
+      <!-- Closing Footer Section -->
+      <section class="closing-section">
+        <img loading="lazy" src="assets/merah-art-numga-2.png" class="closing-flower closing-left" alt="">
+        <img loading="lazy" src="assets/merah-art-numga-1.png" class="closing-flower closing-right" alt="">
+        <div class="closing-content" style="padding-bottom: 20px;">
+          <p class="closing-label">Kami yang berbahagia</p>
+          <h2 class="closing-names">Mia  <span class="amp-plain">&</span>Mahesa</h2>
+          <div class="closing-divider"></div>
+        </div>
+        <img loading="lazy" src="assets/pohon kiri.webp" alt="" class="tree-left" style="left: -50px; opacity: 0.4;">
+        <img loading="lazy" src="assets/pohon kanan.webp" alt="" class="tree-right" style="right: -50px; opacity: 0.4;">
+      </section>
+
+    </div>
+    
+    <!-- Modal for All Wishes -->
+    <div class="wishes-modal" id="wishesModal">
+      <div class="wishes-modal-content">
+        <div class="wishes-modal-header">
+          <h3 class="wishes-modal-title">All Wishes</h3>
+          <button class="wishes-modal-close" id="closeWishesModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="wishes-modal-body" id="wishesModalListContainer">
+            <!-- All wishes will be injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="image-modal-close" onclick="closeFullscreen()">&times;</span>
+        <img loading="lazy" class="image-modal-content" id="imgModalContent">
+        <div class="zoom-controls">
+            <button class="zoom-btn" id="zoomOutBtn" onclick="zoomImage(-0.5)"><i class="fas fa-search-minus"></i></button>
+            <button class="zoom-btn" id="zoomInBtn" onclick="zoomImage(0.5)"><i class="fas fa-search-plus"></i></button>
+        </div>
+    </div>
+  </div>
+
+  <!-- Music Audio (Hidden) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function openInvitation() {
+      const coverPage = document.getElementById('coverPage');
+      const mainContent = document.getElementById('mainContent');
+      const video = document.getElementById('entranceVideo');
+      const music = document.getElementById('bgMusic');
+      const musicIcon = document.getElementById('musicIcon');
+
+      // Slide up cover
+      coverPage.classList.add('slide-up');
+      // Show main content
+      mainContent.classList.remove('hidden');
+
+      // Play Video
+      if (video) {
+        video.currentTime = 0;
+        video.play().catch(e => console.log("Video autoplay failed", e));
+        // Ensure video doesn't loop (default is no loop)
+        video.onended = () => {
+            // Optional: Action after video ends
+        };
+      }
+
+      // Show Title Overlay after 8 seconds
+      setTimeout(() => {
+        const overlay = document.getElementById('titleOverlay');
+        if (overlay) {
+            overlay.classList.add('visible');
+        }
+      }, 8000);
+    }
+
+    function toggleMusic() {
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        
+        if (music.paused) {
+            music.play();
+            musicIcon.classList.remove('fa-play');
+            musicIcon.classList.add('fa-pause');
+            musicIcon.classList.add('spinning');
+        } else {
+            music.pause();
+            musicIcon.classList.remove('fa-pause');
+            musicIcon.classList.add('fa-play');
+            musicIcon.classList.remove('spinning');
+        }
+    }
+
+    // Countdown Logic (Target: Apr 03, 2026)
+    const targetDate = new Date("Apr 03, 2026 09:00:00").getTime();
+    
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+            clearInterval(timer);
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+
+    // Hide global loader after 5 seconds and attempt to force play music
+    let musicStarted = false;
+    
+    function forcePlayMusic() {
+        if (musicStarted) return;
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        if (music) {
+            music.muted = false; // ensure it is not muted
+            music.currentTime = 131;
+            music.volume = 0; // Start silent for fade-in
+            
+            // Try to play immediately after loader is hidden
+            music.play().then(() => {
+                musicStarted = true;
+                if(musicIcon) {
+                    musicIcon.classList.remove('fa-play');
+                    musicIcon.classList.remove('fa-music');
+                    musicIcon.classList.add('fa-pause');
+                    musicIcon.classList.add('spinning');
+                }
+
+                // Fade in volume from 0 to 1 over 3 seconds
+                const fadeDuration = 3000; // ms
+                const steps = 30;
+                const stepTime = fadeDuration / steps;
+                const volumeStep = 1 / steps;
+                let currentStep = 0;
+                const fadeInterval = setInterval(() => {
+                    currentStep++;
+                    music.volume = Math.min(1, currentStep * volumeStep);
+                    if (currentStep >= steps) clearInterval(fadeInterval);
+                }, stepTime);
+            }).catch(e => {
+                console.log("Browser blocked autoplay after loader. Waiting for user interaction...", e);
+            });
+        }
+    }
+
+    // Save the Date Functionality (Google Calendar)
+    function saveTheDate(e) {
+        if(e) e.preventDefault();
+        
+        const title = encodeURIComponent("Pernikahan Mia & Mahesa");
+        const dates = "20260403T020000Z/20260403T140000Z";
+        const details = encodeURIComponent("Kehadiran serta doa restu Bapak/Ibu/Saudara/i sangat berarti bagi kami.\n\nAkad Nikah: 09.00 WIB - Selesai\nResepsi: 13.00 - 21.00 WIB");
+        const location = encodeURIComponent("Gang Gedung NU RT.07 RW.01, Penggaron Lor, Genuk, Semarang");
+        
+        const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+        
+        window.open(googleCalendarUrl, '_blank');
+    }
+
+    // Wait until all resources are fully loaded, but with a max timeout
+    let loaderHidden = false;
+    function hideGlobalLoader() {
+        if (loaderHidden) return;
+        loaderHidden = true;
+        
+        const loader = document.getElementById('globalLoader');
+        if (loader) {
+            loader.classList.add('hidden');
+        }
+        // As soon as loader hides, forcefully try to play the music unmuted
+        forcePlayMusic();
+    }
+
+    // Attempt to hide loader when everything is loaded
+    window.addEventListener('load', hideGlobalLoader);
+    
+    // Fallback: forcefully hide loader after 2.5 seconds regardless of loading state
+    // so users aren't stuck on a loading screen forever
+    setTimeout(hideGlobalLoader, 2500);
+
+
+    // If browser blocked the autoplay above, fallback to play on first interaction
+    function firstInteractionFallback() {
+        if (!musicStarted) {
+            forcePlayMusic();
+        }
+        
+        const docElm = document.documentElement;
+        if (docElm.requestFullscreen) {
+            docElm.requestFullscreen().catch(err => console.log(err));
+        } else if (docElm.webkitRequestFullscreen) { /* Safari */
+            docElm.webkitRequestFullscreen().catch(err => console.log(err));
+        } else if (docElm.msRequestFullscreen) { /* IE11 */
+            docElm.msRequestFullscreen().catch(err => console.log(err));
+        }
+    }
+
+    document.addEventListener('click', firstInteractionFallback, { once: true });
+    document.addEventListener('touchstart', firstInteractionFallback, { once: true });
+
+    // Copy to Clipboard Functionality
+    function copyText(elementId, btnElement) {
+        var copyText = document.getElementById(elementId);
+        // Replace <br> with newlines if copying formatted addresses
+        var textToCopy = copyText.innerHTML.replace(/<br\s*[\/]?>/gi, "\n");
+        // Create a temporary textarea to hold the text
+        var tempTextArea = document.createElement("textarea");
+        tempTextArea.value = textToCopy;
+        document.body.appendChild(tempTextArea);
+        
+        // Select and copy
+        tempTextArea.select();
+        tempTextArea.setSelectionRange(0, 99999); /* For mobile devices */
+        document.execCommand("copy");
+        
+        // Cleanup
+        document.body.removeChild(tempTextArea);
+        
+        // Visual feedback on button instead of alert
+        var originalHtml = btnElement.innerHTML;
+        if (!originalHtml.includes("Berhasil disalin")) {
+            btnElement.innerHTML = '<i class="fas fa-check"></i> Berhasil disalin';
+            setTimeout(function() {
+                btnElement.innerHTML = originalHtml;
+            }, 5000);
+        }
+    }
+
+    // Reveal Gifts Functionality
+    function revealGifts() {
+        var intro = document.getElementById('giftIntro');
+        var cards = document.getElementById('giftCardsWrapper');
+        if(intro && cards) {
+            intro.classList.add('hidden');
+            cards.classList.remove('hidden');
+            // Optional smooth slide down if needed, but display block is fine for now
+            cards.style.animation = "slideFromBottom 0.5s ease-out forwards";
+        }
+    }
+
+    // --- SUPABASE INTEGRATION FOR BEST WISHES ---
+    // Initialize Supabase Client
+    const supabaseUrl = 'https://wdvedlmnapxxfvpyfwqa.supabase.co';
+    const supabaseKey = 'sb_publishable_d9czc-ba1h674q5v4BKhAw_ke7rDMe0';
+    // Rename 'supabase' to 'supabaseClient' to avoid conflict with window.supabase from CDN
+    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+    const wishesForm = document.getElementById('wishesForm');
+    const wishesListContainer = document.getElementById('wishesListContainer');
+    const wishSubmitBtn = document.getElementById('wishSubmitBtn');
+    
+    // Modal Elements
+    const seeAllWishesBtn = document.getElementById('seeAllWishesBtn');
+    const wishesModal = document.getElementById('wishesModal');
+    const closeWishesModalBtn = document.getElementById('closeWishesModal');
+    const wishesModalListContainer = document.getElementById('wishesModalListContainer');
+
+    // State for Carousel
+    let allWishesData = [];
+    let currentCarouselIndex = 0;
+    let carouselInterval = null;
+
+    // Function to calculate relative time (e.g. "2 Days Ago")
+    function timeSince(dateString) {
+        const date = new Date(dateString);
+        const seconds = Math.floor((new Date() - date) / 1000);
+        let interval = seconds / 31536000;
+        if (interval > 1) return Math.floor(interval) + " years ago";
+        interval = seconds / 2592000;
+        if (interval > 1) return Math.floor(interval) + " months ago";
+        interval = seconds / 86400;
+        if (interval > 1) return Math.floor(interval) + " days ago";
+        interval = seconds / 3600;
+        if (interval > 1) return Math.floor(interval) + " hours ago";
+        interval = seconds / 60;
+        if (interval > 1) return Math.floor(interval) + " minutes ago";
+        return Math.floor(seconds) + " seconds ago";
+    }
+
+    // Function to render a single wish card string
+    function createWishCardHTML(wish, isCarousel = false) {
+        const isHadir = wish.attendance === 'Hadir';
+        const badgeClass = isHadir ? 'badge-hadir' : 'badge-tidak-hadir';
+        const badgeText = isHadir ? 'Akan Hadir' : 'Tidak Hadir';
+        const badgeIcon = isHadir ? 'fa-check-circle' : 'fa-times-circle';
+
+        // Additional inline style for carousel items to enable fade/slide transitions
+        const extraClass = isCarousel ? 'carousel-card' : '';
+
+        return `
+            <div class="wish-card ${extraClass}">
+              <span class="wish-badge ${badgeClass}">${badgeText} <i class="fas ${badgeIcon}"></i></span>
+              <h3 class="wish-name">${wish.name}</h3>
+              <hr class="wish-card-divider">
+              <p class="wish-message">${wish.message}</p>
+              <span class="wish-time">${timeSince(wish.created_at)}</span>
+            </div>
+        `;
+    }
+    
+    // Function to show wishes in Carousel mode
+    function startCarousel() {
+        if (carouselInterval) clearInterval(carouselInterval);
+        
+        if (allWishesData.length === 0) {
+            wishesListContainer.innerHTML = '<p style="text-align:center;font-style:italic;font-size:0.9rem;">Belum ada ucapan. Jadilah yang pertama!</p>';
+            return;
+        }
+
+        // Render first item immediately
+        renderCarouselItem();
+
+        // If more than 1 item, start interval
+        if (allWishesData.length > 1) {
+            carouselInterval = setInterval(() => {
+                currentCarouselIndex = (currentCarouselIndex + 1) % allWishesData.length;
+                renderCarouselItem();
+            }, 5000); // 5 seconds interval
+        }
+    }
+
+    function renderCarouselItem() {
+        if (allWishesData.length === 0) return;
+        
+        // Prepare new card
+        const cardHTML = createWishCardHTML(allWishesData[currentCarouselIndex], true);
+        
+        // Check if there is an existing card to animate out
+        const existingCard = wishesListContainer.querySelector('.wish-card');
+        if (existingCard) {
+            // Add slide-out class
+            existingCard.classList.remove('slide-in');
+            existingCard.classList.add('slide-out');
+            
+            // Wait for animation to finish then replace
+            setTimeout(() => {
+                wishesListContainer.innerHTML = cardHTML;
+                // Add slide-in class to new element
+                setTimeout(() => {
+                    const newCard = wishesListContainer.querySelector('.wish-card');
+                    if(newCard) newCard.classList.add('slide-in');
+                }, 50);
+            }, 500); // duration should match CSS transition
+        } else {
+            wishesListContainer.innerHTML = cardHTML;
+            setTimeout(() => {
+                const newCard = wishesListContainer.querySelector('.wish-card');
+                if(newCard) newCard.classList.add('slide-in');
+            }, 50);
+        }
+    }
+    
+    // Function to populate Modal list
+    function renderModalList() {
+        if (allWishesData.length === 0) {
+            wishesModalListContainer.innerHTML = '<p style="text-align:center;font-style:italic;font-size:0.9rem;">Belum ada ucapan.</p>';
+        } else {
+            wishesModalListContainer.innerHTML = allWishesData.map(wish => createWishCardHTML(wish, false)).join('');
+        }
+    }
+
+    // Modal Events
+    seeAllWishesBtn.addEventListener('click', () => {
+        renderModalList();
+        wishesModal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // prevent background scrolling
+    });
+
+    closeWishesModalBtn.addEventListener('click', () => {
+        wishesModal.classList.remove('active');
+        document.body.style.overflow = 'auto'; // allow background scrolling
+    });
+
+    // Close modal if clicking outside constraints
+    window.addEventListener('click', (e) => {
+        if (e.target === wishesModal) {
+            wishesModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    // Fetch and display wishes
+    async function fetchWishes() {
+        try {
+            const { data, error } = await supabaseClient
+                .from('guest_wishes')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) throw error;
+
+            if (data) {
+                allWishesData = data;
+                currentCarouselIndex = 0; // reset to top
+                startCarousel();
+            }
+        } catch (error) {
+            console.error('Error fetching wishes:', error);
+            wishesListContainer.innerHTML = '<p style="text-align:center;font-style:italic;font-size:0.9rem;color:#ff9999;">Gagal memuat ucapan.</p>';
+        }
+    }
+
+    // Handle Form Submit
+    wishesForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('wishName').value.trim();
+        const attendanceInput = document.getElementById('wishAttendance').value;
+        const messageInput = document.getElementById('wishMessage').value.trim();
+
+        if (!nameInput || !attendanceInput || !messageInput) return;
+
+        // Disable button while submitting
+        const originalBtnHTML = wishSubmitBtn.innerHTML;
+        wishSubmitBtn.disabled = true;
+        wishSubmitBtn.innerHTML = '<i class="fas fa-spinner spinning"></i> Menyimpan...';
+
+        try {
+            // Get guest ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestIdParam = urlParams.get('to') || 'TAMU';
+
+            // 1. Insert wish into guest_wishes table
+            const { data, error } = await supabaseClient
+                .from('guest_wishes')
+                .insert([
+                    { name: nameInput, attendance: attendanceInput, message: messageInput, guest_id: guestIdParam }
+                ]);
+
+            if (error) throw error;
+            
+            // 2. Synchronize status with the admin's guest_list table
+            // This will look for a guest matching the name and update their status.
+            await supabaseClient
+                .from('guest_list')
+                .update({ attendance_status: attendanceInput })
+                .eq('name', nameInput);
+
+            // Clear form
+            wishesForm.reset();
+            
+            // Re-fetch to show the new wish at the top
+            await fetchWishes();
+
+            // temporary success state
+            wishSubmitBtn.innerHTML = '<i class="fas fa-check"></i> Terkirim';
+            setTimeout(() => {
+                wishSubmitBtn.innerHTML = originalBtnHTML;
+                wishSubmitBtn.disabled = false;
+            }, 3000);
+
+        } catch (error) {
+            console.error('Error submitting wish:', error);
+            alert('Gagal mengirim ucapan, silahkan coba lagi.');
+            wishSubmitBtn.innerHTML = originalBtnHTML;
+            wishSubmitBtn.disabled = false;
+        }
+    });
+
+    // Initial fetch when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+        fetchWishes();
+        
+        // --- Fetch & Populate Guest Info from URL ID ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestIdParam = urlParams.get('to');
+        
+        if (guestIdParam) {
+            const displayElement = document.getElementById('guestNameDisplay');
+            const nameInput = document.getElementById('wishName');
+            
+            // Format Khusus Tamu Umum (Tamu tanpa sesi / nama spesifik)
+            if (guestIdParam.toUpperCase() === "TAMU") {
+                if (displayElement) displayElement.textContent = "TAMU";
+                if (nameInput) nameInput.value = "";
+            } else {
+                // Fetch nama asli dan sesi berdasarkan ID unik ini
+                if (displayElement) {
+                    displayElement.innerHTML = '<i class="fas fa-spinner fa-spin" style="font-size: 1rem; color: #8C6A5D;"></i>'; // Spinner sementara nama dicari
+                }
+                
+                supabaseClient
+                    .from('guest_list')
+                    .select('name, session')
+                    .eq('id', guestIdParam)
+                    .single()
+                    .then(({ data, error }) => {
+                        if (error || !data) {
+                            console.warn("Guest ID tidak ditemukan:", error);
+                            if (displayElement) displayElement.textContent = "Tamu Terhormat";
+                        } else {
+                            // Tampilkan nama asli di cover
+                            if (displayElement) {
+                                displayElement.textContent = data.name;
+                                
+                                // Tampilkan Sesi di bawah nama 
+                                if (data.session) {
+                                    const sessionDiv = document.createElement('div');
+                                    sessionDiv.textContent = data.session;
+                                    sessionDiv.style.color = '#301E11';
+                                    sessionDiv.style.fontSize = '1.1rem';
+                                    sessionDiv.style.marginTop = '6px';
+                                    sessionDiv.style.fontWeight = 'normal';
+                                    sessionDiv.style.fontFamily = 'var(--font-sans)';
+                                    
+                                    // Insert tepat di bawah nama tamu
+                                    displayElement.parentNode.insertBefore(sessionDiv, displayElement.nextSibling);
+                                }
+                            }
+                            
+                            // Isi otomatis di form Best Wishes
+                            if (nameInput) {
+                                nameInput.value = data.name;
+                            }
+                        }
+                    });
+            }
+        }
+    });
+
+    // Image Modal and Zooming Functions
+    const imageModal = document.getElementById("imageModal");
+    const imgModalContent = document.getElementById("imgModalContent");
+    
+    let scale = 1;
+    let panning = false;
+    let pointX = 0;
+    let pointY = 0;
+    let start = { x: 0, y: 0 };
+    let initialDistance = 0;
+    let initialScale = 1;
+
+    function openFullscreen(src) {
+        if (imageModal && imgModalContent) {
+            imageModal.style.display = "block";
+            imgModalContent.src = src;
+            document.body.style.overflow = "hidden"; // Prevent scrolling behind modal
+            // Reset zoom state
+            scale = 1;
+            pointX = 0;
+            pointY = 0;
+            updateTransform();
+        }
+    }
+
+    function closeFullscreen() {
+        if (imageModal) {
+            imageModal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+    }
+
+    function updateTransform() {
+        if (imgModalContent) {
+            imgModalContent.style.transform = `translate(${pointX}px, ${pointY}px) scale(${scale})`;
+        }
+    }
+
+    // --- Button Zoom ---
+    window.zoomImage = function(step) {
+        scale += step;
+        scale = Math.min(Math.max(1, scale), 4);
+        
+        if(scale === 1) {
+             pointX = 0;
+             pointY = 0;
+        }
+        updateTransform();
+    };
+
+    // --- Desktop Zoom (Mouse Wheel) ---
+    imageModal.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        
+        let xs = (e.clientX - pointX) / scale,
+            ys = (e.clientY - pointY) / scale;
+            
+        // scroll up to zoom in, scroll down to zoom out
+        scale -= e.deltaY * 0.01;
+        // Limit zoom
+        scale = Math.min(Math.max(1, scale), 4);
+        
+        // Adjust panning to zoom towards mouse cursor
+        pointX = e.clientX - xs * scale;
+        pointY = e.clientY - ys * scale;
+
+        // Reset panning if fully zoomed out
+        if(scale === 1) {
+             pointX = 0;
+             pointY = 0;
+        }
+
+        updateTransform();
+    }, {passive: false});
+
+    // --- Mouse Drag/Pan ---
+    imgModalContent.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        start = { x: e.clientX - pointX, y: e.clientY - pointY };
+        panning = true;
+    });
+
+    imageModal.addEventListener('mouseup', () => {
+        panning = false;
+    });
+
+    imageModal.addEventListener('mousemove', (e) => {
+        e.preventDefault();
+        if (!panning || scale === 1) return;
+        pointX = (e.clientX - start.x);
+        pointY = (e.clientY - start.y);
+        updateTransform();
+    });
+
+    // --- Mobile Touch Zoom & Pan (Pinch) ---
+    imageModal.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+            // Pinch start
+            e.preventDefault();
+            const touch1 = e.touches[0];
+            const touch2 = e.touches[1];
+            initialDistance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
+            initialScale = scale;
+        } else if (e.touches.length === 1 && scale > 1) {
+            // Pan zoom start
+            const touch = e.touches[0];
+            start = { x: touch.clientX - pointX, y: touch.clientY - pointY };
+            panning = true;
+        }
+    }, {passive: false});
+
+    imageModal.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2) {
+             // Pinching
+             e.preventDefault();
+             const touch1 = e.touches[0];
+             const touch2 = e.touches[1];
+             const currentDistance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
+             
+             // Calculate new scale based on pinch distance delta
+             scale = initialScale * (currentDistance / initialDistance);
+             scale = Math.min(Math.max(1, scale), 4); // limit
+
+             // When pinching, keeping it simple: just zoom from center (improving this to zoom at pinch-center requires more math)
+             if(scale === 1) {
+                 pointX = 0;
+                 pointY = 0;
+             }
+             updateTransform();
+        } else if (e.touches.length === 1 && panning && scale > 1) {
+             // Panning
+             e.preventDefault();
+             const touch = e.touches[0];
+             pointX = touch.clientX - start.x;
+             pointY = touch.clientY - start.y;
+             updateTransform();
+        }
+    }, {passive: false});
+
+    imageModal.addEventListener('touchend', (e) => {
+        if(e.touches.length < 2) {
+            initialDistance = 0;
+        }
+        if(e.touches.length === 0) {
+            panning = false;
+        }
+    });
+
+    // Close modal when clicking outside the image (only on background)
+    imageModal.addEventListener('click', (e) => {
+        if (e.target === imageModal) {
+            closeFullscreen();
+        }
+    });
+
+    // =====================
+    // Scroll Entrance Animations (Intersection Observer)
+    // =====================
+    const scrollContainer = document.getElementById('mainContent');
+
+    // Auto-tag elements for reveal animation
+    const revealTargets = [
+      '.quote-section',
+      '.quran-quote', '.quote-source',
+      '.intro-text',
+      '.profile-card',
+      '.separator-amp',
+      '.countdown-wrapper',
+      '.event-card',
+      '.invitation-text',
+      '.gallery-section h2', '.gallery-section p',
+      '.gallery-item',
+      '.story-section h2', '.story-section p',
+      '.timeline-item',
+      '.gift-section h2', '.gift-section p',
+      '.gift-card',
+      '.wishes-section h2', '.wishes-section p',
+      '.wishes-container',
+      '.closing-content',
+    ];
+
+    revealTargets.forEach(selector => {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        el.classList.add('reveal');
+        // Add staggered delay based on sibling index
+        if (i > 0 && i <= 5) {
+          el.classList.add(`reveal-delay-${i}`);
+        }
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target); // Only animate once
+        }
+      });
+    }, {
+      root: scrollContainer,
+      threshold: 0.12,
+      rootMargin: '0px 0px -30px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // =====================
+    // Timeline Scroll Animation
+    // =====================
+    const timelineContainer = document.querySelector('.timeline-container');
+    const timelineTrackFill = document.querySelector('.timeline-track-fill');
+    const timelineItems = document.querySelectorAll('.timeline-item');
+
+    if (timelineContainer && timelineTrackFill && timelineItems.length > 0) {
+      scrollContainer.addEventListener('scroll', () => {
+        // Calculate the bounding box of the timeline container relative to the viewport
+        const containerRect = timelineContainer.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        
+        // Let's say the "active line" is at the middle of the screen
+        const triggerLine = viewportHeight / 2;
+
+        // If the container is above the trigger line but not yet completely scrolled past it
+        if (containerRect.top < triggerLine && containerRect.bottom > 0) {
+          // Calculate how far the trigger line has penetrated the container
+          const scrolledPast = triggerLine - containerRect.top;
+          
+          // Max height is the total height of the container
+          const totalHeight = containerRect.height;
+          
+          // Calculate percentage fill
+          let percentage = (scrolledPast / totalHeight) * 100;
+          
+          // Clamp between 0 and 100
+          percentage = Math.max(0, Math.min(100, percentage));
+          timelineTrackFill.style.height = `${percentage}%`;
+
+          // Now determine which items should be active based on the fill line
+          const fillAbsoluteY = containerRect.top + scrolledPast;
+          let activeIndex = -1;
+
+          // Find the last item that the line has reached
+          timelineItems.forEach((item, index) => {
+            const itemRect = item.getBoundingClientRect();
+            // Adjust the activation point to be slightly above the item's top so it activates right as the line hits it
+            const itemActivePoint = itemRect.top + 20;
+            if (fillAbsoluteY >= itemActivePoint) {
+              activeIndex = index;
+            }
+          });
+
+          // Apply maroon class only to the active index, tan to all others
+          timelineItems.forEach((item, index) => {
+            const dot = item.querySelector('.timeline-dot');
+            const card = item.querySelector('.timeline-content');
+
+            if (index === activeIndex) {
+              dot.classList.remove('dot-tan');
+              dot.classList.add('dot-maroon');
+              card.classList.remove('card-tan');
+              card.classList.add('card-maroon');
+            } else {
+              dot.classList.remove('dot-maroon');
+              dot.classList.add('dot-tan');
+              card.classList.remove('card-maroon');
+              card.classList.add('card-tan');
+            }
+          });
+        } else if (containerRect.top >= triggerLine) {
+          // Container is completely below the trigger line
+          timelineTrackFill.style.height = `0%`;
+          timelineItems.forEach(item => {
+            const dot = item.querySelector('.timeline-dot');
+            const card = item.querySelector('.timeline-content');
+            dot.classList.remove('dot-maroon');
+            dot.classList.add('dot-tan');
+            card.classList.remove('card-maroon');
+            card.classList.add('card-tan');
+          });
+        } else if (containerRect.bottom <= triggerLine) {
+          // Container is completely above the trigger line
+          timelineTrackFill.style.height = `100%`;
+          timelineItems.forEach(item => {
+            const dot = item.querySelector('.timeline-dot');
+            const card = item.querySelector('.timeline-content');
+            dot.classList.remove('dot-tan');
+            dot.classList.add('dot-maroon');
+            card.classList.remove('card-tan');
+            card.classList.add('card-maroon');
+          });
+        }
+      });
+    }
+
+  </script>
+</body>
+</html>
